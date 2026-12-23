@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official WhoisFreaks plugins for Claude Code - domain, DNS, IP and SSL intelligence.",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "plugins": [
     {
       "name": "whoisfreaks",
       "source": "./plugins/whoisfreaks",
       "description": "WHOIS, DNS, IP geolocation, SSL and domain intelligence via the WhoisFreaks API - 28 AI-callable tools.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "security",
       "keywords": ["whois", "dns", "ip-geolocation", "ssl", "domain", "osint", "security"]
     }

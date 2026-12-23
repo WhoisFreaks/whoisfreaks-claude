@@ -2,36 +2,29 @@
 
 Domain, DNS, IP, SSL and threat-intelligence lookups for Claude, powered by the
 [WhoisFreaks API](https://whoisfreaks.com). The plugin adds 28 read-only tools
-for ownership, DNS, IP, certificate and domain-risk questions. It connects to
-the hosted WhoisFreaks MCP server, so there is nothing to build, run or host.
+for ownership, DNS, IP, certificate and domain-risk questions, and a
+domain-intel command that builds a one-shot report on a domain, IP address or
+ASN. It connects to the hosted WhoisFreaks MCP server, so there is nothing to
+build, run or host.
 
-## Install in Claude Code
+## Signing in
 
-```bash
-/plugin marketplace add WhoisFreaks/whoisfreaks-claude
-/plugin install whoisfreaks@whoisfreaks
-```
+The plugin works with your WhoisFreaks account. There is no API key to copy or
+paste.
 
-Then sign in once:
+After you install it, WhoisFreaks shows up as needing sign-in. In Claude Code,
+open the list of MCP servers, choose **whoisfreaks** and authenticate. Your
+browser opens the WhoisFreaks sign-in page, where you can also create a free
+account. Allow the connection, go back to Claude, and the 28 tools are ready.
 
-1. Run `/mcp`, pick **whoisfreaks** and choose **Authenticate**.
-2. Your browser opens the WhoisFreaks sign-in page. Sign in, or create a free
-   account at [billing.whoisfreaks.com/signup](https://billing.whoisfreaks.com/signup).
-3. The page asks to connect WhoisFreaks to Claude Code. Click **Allow**.
-4. Go back to Claude Code. **whoisfreaks** shows as connected with 28 tools.
+Claude keeps you signed in. You sign in again after 30 days without use, or
+after you change your WhoisFreaks password or sign out of all devices.
 
-There is no API key to copy or paste. Claude Code keeps you signed in and
-renews access on its own. If you don't use it for 30 days, you sign in again.
+A free account includes trial credits. Bulk tools and data feeds may need a paid
+plan or a data subscription.
 
-A free account includes trial credits. Bulk tools and data feeds may need a plan
-or a subscription of their own; add one at
-[billing.whoisfreaks.com](https://billing.whoisfreaks.com).
-
-## Other Claude apps
-
-In claude.ai, Claude Desktop and Cowork, add WhoisFreaks from the Connectors
-directory, or add a custom connector with the URL
-`https://mcp.whoisfreaks.com/oauth` and sign in with your WhoisFreaks account.
+In claude.ai, Claude Desktop and Cowork, WhoisFreaks is also in the Connectors
+directory, where you connect it and sign in the same way.
 
 ## What you can ask
 
@@ -63,18 +56,17 @@ How many credits do I have left on my account?
 
 Each tool sends one request to the WhoisFreaks API and returns the answer.
 Tools are read-only: they never create, change or delete anything on your
-account or anywhere else. Bulk and feed tools may cost credits or need a data
-subscription; see [credit usage](https://whoisfreaks.com/documentation/credit-usage).
+account or anywhere else. Bulk and feed tools may cost more credits or need a
+data subscription; see [credit usage](https://whoisfreaks.com/documentation/credit-usage).
 
 ## What the plugin sends and stores
 
-- Queries go to `mcp.whoisfreaks.com`, then to the WhoisFreaks API. The only
-  data sent is the target you ask about (a domain, IP address, ASN or
+- Queries go to the hosted WhoisFreaks MCP server, then to the WhoisFreaks API.
+  The only data sent is the target you ask about (a domain, IP address, ASN or
   certificate host), a sign-in token for your account, and standard request
   metadata. Your API key stays on the WhoisFreaks side and is never stored on
   your machine.
-- Lookups use your account's API key and credits, the same as calling the API
-  yourself.
+- Lookups use your account's credits, the same as calling the API yourself.
 - No conversation content, prompts, files or chat history are sent.
 - The MCP server is stateless and does not store your queries. Your WhoisFreaks
   account records API usage and credit consumption, as it does for any API call.
@@ -83,41 +75,24 @@ subscription; see [credit usage](https://whoisfreaks.com/documentation/credit-us
 
 ## Troubleshooting
 
-- **No tools after adding the plugin:** run `/mcp`, pick **whoisfreaks** and
-  choose **Authenticate**. If the browser didn't open, copy the link Claude Code
-  shows into your browser.
+- **No tools after installing:** WhoisFreaks still needs sign-in. Open the list
+  of MCP servers in Claude Code, choose **whoisfreaks** and authenticate.
 - **Asked to sign in again:** this happens after 30 days without use, and after
-  you change your WhoisFreaks password or sign out of all devices. Run `/mcp`
-  and authenticate again.
-- **Disconnect:** run `/mcp`, pick **whoisfreaks** and clear its authentication,
-  or remove the plugin.
-- **"key invalid" or "credits used up":** check the account and credits at
-  [billing.whoisfreaks.com](https://billing.whoisfreaks.com).
+  you change your WhoisFreaks password or sign out of all devices.
+- **Disconnect:** clear the WhoisFreaks sign-in in the list of MCP servers, or
+  remove the plugin. Signing out of all devices in your WhoisFreaks account
+  disconnects every app at once.
+- **"credits used up":** ask Claude how many credits you have left (that check
+  costs nothing), then top up or change your plan in your WhoisFreaks account.
 - **"no data found":** the domain, IP or ASN has no record in the selected
   dataset. For domain availability, try the base domain without a subdomain.
 - **Unexpected result for a bulk tool:** bulk tools accept a limited number of
   items per call. Split the list and try again.
 
-## Connect without the plugin
-
-You can also add the hosted server directly and sign in the same way:
-
-```bash
-claude mcp add --transport http whoisfreaks https://mcp.whoisfreaks.com/oauth
-```
-
-On a machine with no browser, such as a CI job or a remote server, use an API
-key from [billing.whoisfreaks.com](https://billing.whoisfreaks.com) instead:
-
-```bash
-claude mcp add --transport http whoisfreaks https://mcp.whoisfreaks.com/mcp \
-  --header "X-API-Key: YOUR_API_KEY"
-```
-
 ## Privacy, terms and support
 
-- Privacy policy: https://whoisfreaks.com/privacy-policy
+- Documentation: https://whoisfreaks.com/integrations/third-party/claude
+- Privacy policy: https://whoisfreaks.com/connectors-privacy-policy
 - Terms of service: https://whoisfreaks.com/terms
-- Documentation: https://whoisfreaks.com/integrations/third-party/mcp-server
 - Support: support@whoisfreaks.com and https://whoisfreaks.com/contact
 - Server source: https://github.com/WhoisFreaks/whoisfreaks-mcp-server
